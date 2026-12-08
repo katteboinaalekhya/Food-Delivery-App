@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-
 interface AppLauncherProps {
   restaurantCount: number;
   dishCount: number;
@@ -11,13 +9,6 @@ export function AppLauncher({
   dishCount,
   onLaunch,
 }: AppLauncherProps) {
-  const dishes = [
-    ['biryani', 'src/assets/images/food_hyderabadi_biryani_1796560413913.jpg', 'launcher-orbit-1'],
-    ['pizza', 'src/assets/images/food_margherita_pizza_1796560413841.jpg', 'launcher-orbit-2'],
-    ['dosa', 'src/assets/images/food_masala_dosa_1796560416134.jpg', 'launcher-orbit-3'],
-    ['dessert', 'src/assets/images/food_gulab_jamun_dessert_1796562325332.jpg', 'launcher-orbit-4'],
-  ] as const;
-
   return (
     <main className="launcher-stage relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 text-[#171614]">
       <div className="launcher-glow launcher-glow-one" aria-hidden="true" />
@@ -64,12 +55,7 @@ export function AppLauncher({
               </button>
             </div>
 
-            <div className="mt-9 flex items-center gap-4 text-sm text-[#625C55]">
-              <div className="flex -space-x-2" aria-hidden="true">
-                <span className="launcher-avatar" />
-                <span className="launcher-avatar" />
-                <span className="launcher-avatar" />
-              </div>
+            <div className="mt-9 text-sm text-[#625C55]">
               <p><strong className="text-[#171614]">4.9 loved by 12k+</strong><br />happy food explorers</p>
             </div>
 
@@ -79,22 +65,6 @@ export function AppLauncher({
           </div>
 
           <div className="launcher-hero relative hidden h-full md:block" aria-label="Featured dishes">
-            {dishes.map(([name, image, orbitClass], index) => (
-              <button
-                key={name}
-                type="button"
-                onClick={onLaunch}
-                aria-label={`Explore ${name}`}
-                className={`launcher-dish ${orbitClass}`}
-                style={{ '--dish-index': index } as CSSProperties}
-              >
-                <img src={image} alt="" />
-                <span className="launcher-dish-label">{['Biryani', 'Pizza', 'Dosa', 'Sweets'][index]}</span>
-              </button>
-            ))}
-
-            <div className="launcher-message launcher-message-one"><strong>Hot & fresh</strong></div>
-            <div className="launcher-message launcher-message-two"><strong>Most loved</strong></div>
             <div className="launcher-message launcher-message-three"><strong>4.9 rating</strong></div>
           </div>
         </div>

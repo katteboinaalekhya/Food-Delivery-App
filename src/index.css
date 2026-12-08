@@ -157,18 +157,7 @@
   transform: translateX(5px);
 }
 
-.launcher-avatar {
-  display: flex;
-  height: 38px;
-  width: 38px;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid #fff;
-  border-radius: 999px;
-  background: #fff1e7;
-  box-shadow: 0 8px 18px -10px rgba(23,22,20,.45);
-  font-size: 17px;
-}
+
 
 .launcher-hero {
   transform-style: preserve-3d;
@@ -176,52 +165,7 @@
 
 
 
-.launcher-dish {
-  position: absolute;
-  z-index: 4;
-  width: 128px;
-  height: 128px;
-  border: 5px solid rgba(255,255,255,.92);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 24px 34px -20px rgba(54,36,23,.62);
-  overflow: visible;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 260ms ease, box-shadow 260ms ease;
-  animation: dish-float 3.8s ease-in-out infinite;
-  animation-delay: calc(var(--dish-index) * -700ms);
-}
 
-.launcher-dish:hover {
-  transform: scale(1.08) translateY(-8px);
-  box-shadow: 0 30px 42px -20px rgba(54,36,23,.72);}
-.launcher-dish img {
-  height: 100%;
-  width: 100%;
-  border-radius: inherit;
-  object-fit: cover;
-}
-
-.launcher-dish span {
-  position: absolute;
-  left: 50%;
-  bottom: -27px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #171614;
-  padding: 5px 9px;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
-  box-shadow: 0 8px 18px -10px rgba(23,22,20,.7);
-}
-
-.launcher-orbit-1 { left: 18%; top: 26%; --dish-index: 0; }
-.launcher-orbit-2 { right: 10%; top: 38%; --dish-index: 1; }
-.launcher-orbit-3 { left: 9%; bottom: 16%; --dish-index: 2; }
-.launcher-orbit-4 { right: 20%; bottom: 10%; --dish-index: 3; }
 
 .launcher-message {
   position: absolute;
@@ -240,9 +184,8 @@
   animation: message-bob 4s ease-in-out infinite;
 }
 
-.launcher-message span { font-size: 18px; }
-.launcher-message-one { right: 18%; top: 20%; }
-.launcher-message-two { right: 6%; top: 48%; animation-delay: -1.2s; }
+
+
 .launcher-message-three { right: 24%; bottom: 12%; animation-delay: -2.4s; }
 
 
@@ -258,10 +201,6 @@
 }
 
 
-@keyframes dish-float {
-  0%,100% { translate: 0 0; rotate: -2deg; }
-  50% { translate: 0 -12px; rotate: 2deg; }
-}
 
 @keyframes message-bob {
   0%,100% { transform: translateY(0) rotate(-1deg); }
