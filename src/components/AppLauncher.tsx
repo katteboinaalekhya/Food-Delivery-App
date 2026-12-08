@@ -68,7 +68,7 @@ export function AppLauncher({
             </div>
 
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#777067]">
-              {restaurantCount || 14} kitchens · {dishCount || 72} dishes · 5 neighbourhoods
+              {restaurantCount || 14} kitchens · {dishCount || 132} dishes · 5 neighbourhoods
             </p>
           </div>
 
