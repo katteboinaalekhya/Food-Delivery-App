@@ -31,13 +31,7 @@ export function AppLauncher({
         ))}
       </div>
 
-      <section className="launcher-frame relative z-10 mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/70">
-        <img
-          src="src/assets/images/hero_culinary_spread_1796560413950.jpg"
-          alt="A joyful spread of global food"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,250,242,.97)_0%,rgba(255,250,242,.88)_46%,rgba(255,250,242,.22)_100%)]" />
+      <section className="launcher-frame relative z-10 mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,250,242,.98)_0%,rgba(255,244,232,.96)_58%,rgba(255,229,220,.92)_100%)]">
 
         <div className="relative grid min-h-[680px] items-center md:grid-cols-[58%_42%]">
           <div className="launcher-copy px-7 py-14 text-left sm:px-12 lg:px-16">
