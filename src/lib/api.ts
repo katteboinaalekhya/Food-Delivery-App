@@ -15,6 +15,7 @@ export interface AuthResponse {
 }
 
 const STATIC_CATALOG_URL = `${import.meta.env.BASE_URL}catalog.json`;
+const IS_STATIC_HOST = typeof window !== 'undefined' && window.location.hostname.includes('github.io');
 
 interface StaticCatalog {
   restaurants: Restaurant[];
@@ -57,6 +58,10 @@ async function request<T>(
 
 export const api = {
   getRestaurants: async () => {
+    if (IS_STATIC_HOST) {
+      const catalog = await getStaticCatalog();
+      return { restaurants: catalog.restaurants };
+    }
     try {
       return await request<{ restaurants: Restaurant[] }>('/api/restaurants');
     } catch {
@@ -78,6 +83,28 @@ export const api = {
       sp.set('category', params.category);
     if (params?.vegOnly) sp.set('vegOnly', 'true');
     const qs = sp.toString();
+    if (IS_STATIC_HOST) {
+      const catalog = await getStaticCatalog();
+      let items = catalog.items;
+      if (params?.restaurantId) {
+        items = items.filter((item) => item.restaurantId === params.restaurantId);
+      }
+      if (params?.q) {
+        const query = params.q.toLowerCase();
+        items = items.filter((item) =>
+          `${item.name} ${item.description} ${item.category}`
+            .toLowerCase()
+            .includes(query)
+        );
+      }
+      if (params?.category && params.category !== 'All') {
+        items = items.filter((item) => item.category === params.category);
+      }
+      if (params?.vegOnly) {
+        items = items.filter((item) => item.isVeg);
+      }
+      return { items };
+    }
     try {
       return await request<{ items: MenuItem[] }>(
         `/api/menu-items${qs ? `?${qs}` : ''}`
@@ -113,6 +140,17 @@ export const api = {
     phone?: string;
     defaultAddress?: string;
   }) => {
+    if (IS_STATIC_HOST) {
+      const user: UserProfile = {
+        id: 'demo-user',
+        name: payload.name,
+        email: payload.email,
+        role: 'customer',
+        phone: payload.phone || '',
+        defaultAddress: payload.defaultAddress || '',
+      };
+      return { token: 'demo-static-token', user };
+    }
     try {
       return await request<AuthResponse>('/api/auth/signup', {
         method: 'POST',
@@ -132,6 +170,18 @@ export const api = {
   },
 
   login: async (payload: { email: string; password: string }) => {
+    if (IS_STATIC_HOST) {
+      const name = payload.email.split('@')[0] || 'Food Lover';
+      const user: UserProfile = {
+        id: 'demo-user',
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        email: payload.email,
+        role: 'customer',
+        phone: '',
+        defaultAddress: '',
+      };
+      return { token: 'demo-static-token', user };
+    }
     try {
       return await request<AuthResponse>('/api/auth/login', {
         method: 'POST',
@@ -179,6 +229,56 @@ export const api = {
     },
     token?: string | null
   ) => {
+    if (IS_STATIC_HOST) {
+      const catalog = await getStaticCatalog();
+      const now = new Date().toISOString();
+      const orderCode = `FD${Math.floor(100000 + Math.random() * 900000)}`;
+      const items: OrderItemSnapshot[] = payload.items.map((entry) => {
+        const item = catalog.items.find((catalogItem) => catalogItem.id === entry.menuItemId);
+        const restaurant = catalog.restaurants.find((r) => r.id === item?.restaurantId);
+        return {
+          menuItemId: entry.menuItemId,
+          restaurantId: item?.restaurantId || '',
+          restaurantName: restaurant?.name || 'Food Delivery Kitchen',
+          name: item?.name || 'Food item',
+          price: item?.price || 0,
+          quantity: entry.quantity,
+          isVeg: item?.isVeg || false,
+        };
+      });
+      const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const discount = payload.promoCode === 'WELCOME10'
+        ? Math.round(subtotal * 0.1 * 100) / 100
+        : 0;
+      const afterDiscount = subtotal - discount;
+      const deliveryFee = afterDiscount >= 499 ? 0 : 39;
+      const tax = Math.round(afterDiscount * 0.05 * 100) / 100;
+      const total = Math.round((afterDiscount + deliveryFee + tax) * 100) / 100;
+      const order: Order = {
+        id: `order-${orderCode}`,
+        orderCode,
+        userId: token ? 'demo-user' : null,
+        customerName: payload.address.fullName,
+        items,
+        address: payload.address,
+        paymentMethod: payload.paymentMethod,
+        paymentDetail: payload.paymentDetail || 'Pay on arrival',
+        promoCode: payload.promoCode || '',
+        subtotal,
+        discount,
+        deliveryFee,
+        tax,
+        total,
+        status: 'Confirmed',
+        etaMinutes: 35,
+        courierName: 'Food Express Rider',
+        courierPhone: '+91 90000 00000',
+        createdAt: now,
+        updatedAt: now,
+        timeline: [{ status: 'Confirmed', timestamp: now, note: 'Your demo order is confirmed.' }],
+      };
+      return { order };
+    }
     try {
       return await request<{ order: Order }>(
         '/api/orders',
