@@ -23,14 +23,6 @@ export function AppLauncher({
       <div className="launcher-glow launcher-glow-one" aria-hidden="true" />
       <div className="launcher-glow launcher-glow-two" aria-hidden="true" />
 
-      <div className="launcher-photo-confetti" aria-hidden="true">
-        {dishes.map((dish, index) => (
-          <span key={dish[1]} style={{ '--i': index } as CSSProperties}>
-            <img src={dish[1]} alt="" />
-          </span>
-        ))}
-      </div>
-
       <section className="launcher-frame relative z-10 mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,250,242,.98)_0%,rgba(255,244,232,.96)_58%,rgba(255,229,220,.92)_100%)]">
 
         <div className="relative grid min-h-[680px] items-center md:grid-cols-[58%_42%]">
@@ -68,9 +60,9 @@ export function AppLauncher({
 
             <div className="mt-9 flex items-center gap-4 text-sm text-[#625C55]">
               <div className="flex -space-x-2" aria-hidden="true">
-                <img className="launcher-avatar object-cover" src="src/assets/images/food_hyderabadi_biryani_1796560413913.jpg" alt="" />
-                <img className="launcher-avatar object-cover" src="src/assets/images/food_margherita_pizza_1796560413841.jpg" alt="" />
-                <img className="launcher-avatar object-cover" src="src/assets/images/food_gulab_jamun_dessert_1796562325332.jpg" alt="" />
+                <span className="launcher-avatar" />
+                <span className="launcher-avatar" />
+                <span className="launcher-avatar" />
               </div>
               <p><strong className="text-[#171614]">4.9 loved by 12k+</strong><br />happy food explorers</p>
             </div>
@@ -92,8 +84,7 @@ export function AppLauncher({
                   className={`launcher-dish ${orbitClass}`}
                   style={{ '--dish-index': index } as CSSProperties}
                 >
-                  <img src={image} alt="" />
-                  <span>{['Biryani', 'Pizza', 'Dosa', 'Sweets'][index]}</span>
+                  <span className="launcher-dish-label">{['Biryani', 'Pizza', 'Dosa', 'Sweets'][index]}</span>
                 </button>
               ))}
             </div>
