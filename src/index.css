@@ -174,55 +174,28 @@
   transform-style: preserve-3d;
 }
 
-.launcher-platter {
-  position: absolute;
-  left: 50%;
-  top: 51%;
-  width: 410px;
-  height: 410px;
-  border-radius: 999px;
-  transform: translate(-45%, -50%) rotateX(58deg) rotateZ(-8deg);
-  transform-style: preserve-3d;
-  background:
-    radial-gradient(circle, rgba(255,255,255,.96) 0 21%, rgba(255, 246, 214, .95) 22% 44%, rgba(232,74,39,.12) 45% 46%, rgba(255,255,255,.78) 47% 64%, transparent 65%),
-    rgba(255,255,255,.7);
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 55px 70px -38px rgba(75, 42, 20, .64), inset 0 0 45px rgba(232,74,39,.08);
-  animation: platter-sway 7s ease-in-out infinite;
-}
 
-.launcher-platter-ring {
-  position: absolute;
-  inset: 44px;
-  border: 2px dashed rgba(232,74,39,.28);
-  border-radius: 999px;
-}
 
 .launcher-dish {
-  --angle: calc(var(--dish-index) * 90deg);
   position: absolute;
-  left: 50%;
-  top: 50%;
+  z-index: 4;
   width: 128px;
   height: 128px;
-  margin: -64px;
   border: 5px solid rgba(255,255,255,.92);
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 22px 30px -18px rgba(54,36,23,.58);
-  transform:
-    translate(
-      calc(cos(var(--angle)) * 155px),
-      calc(sin(var(--angle)) * 155px)
-    )
-    rotateZ(8deg)
-    rotateX(-58deg);
-  transform-style: preserve-3d;
+  box-shadow: 0 24px 34px -20px rgba(54,36,23,.62);
+  overflow: visible;
   cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 260ms ease, box-shadow 260ms ease;
   animation: dish-float 3.8s ease-in-out infinite;
   animation-delay: calc(var(--dish-index) * -700ms);
 }
 
+.launcher-dish:hover {
+  transform: scale(1.08) translateY(-8px);
+  box-shadow: 0 30px 42px -20px rgba(54,36,23,.72);}
 .launcher-dish img {
   height: 100%;
   width: 100%;
@@ -234,7 +207,7 @@
   position: absolute;
   left: 50%;
   bottom: -27px;
-  transform: translateX(-50%) rotateX(58deg);
+  transform: translateX(-50%);
   border-radius: 999px;
   background: #171614;
   padding: 5px 9px;
@@ -245,10 +218,10 @@
   box-shadow: 0 8px 18px -10px rgba(23,22,20,.7);
 }
 
-.launcher-orbit-1 { --dish-index: 0; }
-.launcher-orbit-2 { --dish-index: 1; }
-.launcher-orbit-3 { --dish-index: 2; }
-.launcher-orbit-4 { --dish-index: 3; }
+.launcher-orbit-1 { left: 18%; top: 26%; --dish-index: 0; }
+.launcher-orbit-2 { right: 10%; top: 38%; --dish-index: 1; }
+.launcher-orbit-3 { left: 9%; bottom: 16%; --dish-index: 2; }
+.launcher-orbit-4 { right: 20%; bottom: 10%; --dish-index: 3; }
 
 .launcher-message {
   position: absolute;
@@ -284,14 +257,10 @@
   50% { transform: scale(1.08); }
 }
 
-@keyframes platter-sway {
-  0%,100% { transform: translate(-45%, -50%) rotateX(58deg) rotateZ(-8deg) translateY(0); }
-  50% { transform: translate(-45%, -50%) rotateX(58deg) rotateZ(-5deg) translateY(-8px); }
-}
 
 @keyframes dish-float {
-  0%,100% { margin-top: -64px; }
-  50% { margin-top: -74px; }
+  0%,100% { translate: 0 0; rotate: -2deg; }
+  50% { translate: 0 -12px; rotate: 2deg; }
 }
 
 @keyframes message-bob {

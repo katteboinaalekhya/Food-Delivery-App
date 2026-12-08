@@ -73,21 +73,19 @@ export function AppLauncher({
           </div>
 
           <div className="launcher-hero relative hidden h-full md:block" aria-label="Featured dishes">
-            <div className="launcher-platter">
-              <div className="launcher-platter-ring" />
-              {dishes.map(([name, image, orbitClass], index) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={onLaunch}
-                  aria-label={`Explore ${name}`}
-                  className={`launcher-dish ${orbitClass}`}
-                  style={{ '--dish-index': index } as CSSProperties}
-                >
-                  <span className="launcher-dish-label">{['Biryani', 'Pizza', 'Dosa', 'Sweets'][index]}</span>
-                </button>
-              ))}
-            </div>
+            {dishes.map(([name, image, orbitClass], index) => (
+              <button
+                key={name}
+                type="button"
+                onClick={onLaunch}
+                aria-label={`Explore ${name}`}
+                className={`launcher-dish ${orbitClass}`}
+                style={{ '--dish-index': index } as CSSProperties}
+              >
+                <img src={image} alt="" />
+                <span className="launcher-dish-label">{['Biryani', 'Pizza', 'Dosa', 'Sweets'][index]}</span>
+              </button>
+            ))}
 
             <div className="launcher-message launcher-message-one"><strong>Hot & fresh</strong></div>
             <div className="launcher-message launcher-message-two"><strong>Most loved</strong></div>
