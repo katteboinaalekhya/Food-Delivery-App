@@ -54,7 +54,7 @@ const IMG = {
   thali: 'src/assets/images/food_paneer_dal_thali_1796562325665.jpg',
 };
 
-const SEED_RESTAURANTS: Restaurant[] = [
+export const SEED_RESTAURANTS: Restaurant[] = [
   {
     id: 'rest-dakshin',
     name: 'The Rameshwaram Cafe',
@@ -239,7 +239,7 @@ const SEED_RESTAURANTS: Restaurant[] = [
   },
 ];
 
-const SEED_MENU_ITEMS: MenuItem[] = [
+export const SEED_MENU_ITEMS: MenuItem[] = [
   // The Rameshwaram Cafe
   {
     id: 'item-masala-dosa',
