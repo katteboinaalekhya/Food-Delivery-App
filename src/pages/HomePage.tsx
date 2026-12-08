@@ -32,7 +32,7 @@ const NATIONAL_CUISINES = [
   { name: 'Italian', flag: '🇮🇹', dish: 'Pizza, pasta, tiramisu', query: 'Pizza', color: 'from-red-50 to-emerald-100', image: 'src/assets/images/food_margherita_pizza_1796560413841.jpg' },
   { name: 'Japanese', flag: '🇯🇵', dish: 'Ramen, gyoza, miso', query: 'Ramen', color: 'from-pink-50 to-sky-100', image: 'src/assets/images/food_ramen_bowl_1796560415885.jpg' },
   { name: 'Mexican', flag: '🇲🇽', dish: 'Tacos, burrito, churros', query: 'Taco', color: 'from-green-50 to-yellow-100', image: 'src/assets/images/food_tacos_mexican_1796561496195.jpg' },
-  { name: 'Mediterranean', flag: '🌍', dish: 'Mezze, shawarma, falafel', query: 'Mezze', color: 'from-blue-50 to-orange-100', image: 'src/assets/images/food_mezze_salad_1796561498224.jpg' },
+  { name: 'Mediterranean', flag: 'MED', dish: 'Mezze, shawarma, falafel', query: 'Mezze', color: 'from-blue-50 to-orange-100', image: 'src/assets/images/food_mezze_salad_1796561498224.jpg' },
 ];
 
 const CRAVING_SHORTCUTS = [
@@ -279,7 +279,7 @@ export function HomePage({
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E84A27]">Taste the world</p>
               <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#171614]">National flavours, delivered</h2>
             </div>
-            <span className="text-2xl" aria-hidden="true">🌍✨</span>
+            <span className="rounded-full border border-[#E84A27]/20 bg-[#FFF2EC] px-3 py-1 text-xs font-bold text-[#B93418]">World flavours</span>
           </div>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {NATIONAL_CUISINES.map((cuisine) => (

@@ -23,9 +23,11 @@ export function AppLauncher({
       <div className="launcher-glow launcher-glow-one" aria-hidden="true" />
       <div className="launcher-glow launcher-glow-two" aria-hidden="true" />
 
-      <div className="launcher-confetti" aria-hidden="true">
-        {['❤️', '😍', '🥰', '✨', '🍕', '🍛', '🔥', '😋', '💛', '🎉'].map((emoji, index) => (
-          <span key={`${emoji}-${index}`} style={{ '--i': index } as CSSProperties}>{emoji}</span>
+      <div className="launcher-photo-confetti" aria-hidden="true">
+        {dishes.map((dish, index) => (
+          <span key={dish[1]} style={{ '--i': index } as CSSProperties}>
+            <img src={dish[1]} alt="" />
+          </span>
         ))}
       </div>
 
@@ -40,7 +42,7 @@ export function AppLauncher({
         <div className="relative grid min-h-[680px] items-center md:grid-cols-[58%_42%]">
           <div className="launcher-copy px-7 py-14 text-left sm:px-12 lg:px-16">
             <div className="launcher-kicker inline-flex items-center gap-2 rounded-full border border-[#E84A27]/20 bg-white/80 px-4 py-2 text-xs font-bold text-[#B93418] backdrop-blur-sm">
-              <span aria-hidden="true">💝</span>
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#E84A27]" />
               Your cravings, made unforgettable
             </div>
 
@@ -66,15 +68,15 @@ export function AppLauncher({
                 onClick={onLaunch}
                 className="inline-flex h-14 items-center rounded-2xl border border-white/90 bg-white/75 px-6 text-sm font-bold text-[#171614] backdrop-blur-md transition-all hover:-translate-y-1 hover:bg-white cursor-pointer"
               >
-                Quick launch <span className="ml-2" aria-hidden="true">⚡</span>
+                Quick launch
               </button>
             </div>
 
             <div className="mt-9 flex items-center gap-4 text-sm text-[#625C55]">
               <div className="flex -space-x-2" aria-hidden="true">
-                <span className="launcher-avatar">😍</span>
-                <span className="launcher-avatar">🤤</span>
-                <span className="launcher-avatar">🥳</span>
+                <img className="launcher-avatar object-cover" src="src/assets/images/food_hyderabadi_biryani_1796560413913.jpg" alt="" />
+                <img className="launcher-avatar object-cover" src="src/assets/images/food_margherita_pizza_1796560413841.jpg" alt="" />
+                <img className="launcher-avatar object-cover" src="src/assets/images/food_gulab_jamun_dessert_1796562325332.jpg" alt="" />
               </div>
               <p><strong className="text-[#171614]">4.9 loved by 12k+</strong><br />happy food explorers</p>
             </div>
@@ -102,9 +104,9 @@ export function AppLauncher({
               ))}
             </div>
 
-            <div className="launcher-message launcher-message-one"><span>🔥</span><strong>Hot & fresh</strong></div>
-            <div className="launcher-message launcher-message-two"><span>❤️</span><strong>Most loved</strong></div>
-            <div className="launcher-message launcher-message-three"><span>⭐</span><strong>4.9 rating</strong></div>
+            <div className="launcher-message launcher-message-one"><strong>Hot & fresh</strong></div>
+            <div className="launcher-message launcher-message-two"><strong>Most loved</strong></div>
+            <div className="launcher-message launcher-message-three"><strong>4.9 rating</strong></div>
           </div>
         </div>
       </section>

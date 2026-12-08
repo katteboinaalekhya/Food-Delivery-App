@@ -308,6 +308,34 @@ export function OrderTrackingPage({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Delivery & Courier */}
             <div className="space-y-6 lg:col-span-5">
+              <section className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+                <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
+                  <div>
+                    <h3 className="font-display text-base font-bold text-[#171614]">Live delivery route</h3>
+                    <p className="mt-0.5 text-xs text-[#6B6661]">Restaurant → customer address</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Live
+                  </span>
+                </div>
+                <div className="relative h-64 overflow-hidden bg-[#E8E7DF]">
+                  <iframe
+                    title="Live delivery map for Bengaluru"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=77.5655%2C12.9500%2C77.6255%2C12.9900&amp;layer=mapnik&amp;marker=12.9700%2C77.5950"
+                    className="h-full w-full border-0 grayscale-[15%] contrast-[1.05]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  <div className="delivery-agent-marker pointer-events-none absolute left-[58%] top-[52%]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-white bg-[#15803D] text-white shadow-xl">
+                      <Truck className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div className="absolute left-1/2 top-14 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#171614] px-2.5 py-1 text-[10px] font-bold text-white shadow-lg">
+                      Arjun · 28 min
+                    </div>
+                  </div>
+                </div>
+              </section>
               <section className="rounded-xl border border-stone-200 bg-white p-6">
                 <h3 className="font-display text-base font-bold text-[#171614]">
                   Delivery Partner

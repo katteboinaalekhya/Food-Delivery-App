@@ -47,7 +47,7 @@ export function AuthPage({
     setLoading(true);
     try {
       if (mode === 'login') {
-        const res = await api.login({ email, password });
+        const res = await api.login({ email, password, defaultAddress });
         onAuthenticated(res.token, res.user);
       } else {
         const res = await api.signup({
@@ -252,6 +252,24 @@ export function AuthPage({
           />
         </div>
 
+        <div>
+          <label
+            htmlFor="auth-address"
+            className="block text-xs font-semibold text-[#171614]"
+          >
+            Delivery Address {mode === 'signup' ? '*' : ''}
+          </label>
+          <input
+            id="auth-address"
+            type="text"
+            required={mode === 'signup'}
+            value={defaultAddress}
+            onChange={(e) => setDefaultAddress(e.target.value)}
+            placeholder="420 Parkview Avenue, Downtown Central"
+            className="mt-1.5 w-full rounded-lg border border-stone-200 px-3 py-2 text-sm text-[#171614] focus:border-[#E84A27] focus:outline-none"
+          />
+        </div>
+
         {mode === 'signup' && (
           <>
             <div>
@@ -267,22 +285,6 @@ export function AuthPage({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98450 12345"
-                className="mt-1.5 w-full rounded-lg border border-stone-200 px-3 py-2 text-sm text-[#171614] focus:border-[#E84A27] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="auth-address"
-                className="block text-xs font-semibold text-[#171614]"
-              >
-                Default Delivery Address
-              </label>
-              <input
-                id="auth-address"
-                type="text"
-                value={defaultAddress}
-                onChange={(e) => setDefaultAddress(e.target.value)}
-                placeholder="420 Parkview Avenue, Downtown Central"
                 className="mt-1.5 w-full rounded-lg border border-stone-200 px-3 py-2 text-sm text-[#171614] focus:border-[#E84A27] focus:outline-none"
               />
             </div>

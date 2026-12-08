@@ -169,7 +169,7 @@ export const api = {
     }
   },
 
-  login: async (payload: { email: string; password: string }) => {
+  login: async (payload: { email: string; password: string; defaultAddress?: string }) => {
     if (IS_STATIC_HOST) {
       const name = payload.email.split('@')[0] || 'Food Lover';
       const user: UserProfile = {
@@ -178,7 +178,7 @@ export const api = {
         email: payload.email,
         role: 'customer',
         phone: '',
-        defaultAddress: '',
+        defaultAddress: payload.defaultAddress || '',
       };
       return { token: 'demo-static-token', user };
     }
@@ -343,10 +343,49 @@ export const api = {
   getMyOrders: (token: string) =>
     request<{ orders: Order[] }>('/api/orders', {}, token),
 
-  trackOrder: (orderCode: string) =>
-    request<{ order: Order }>(
+  trackOrder: async (orderCode: string) => {
+    if (IS_STATIC_HOST) {
+      const now = Date.now();
+      const elapsed = now - 0;
+      const phase = elapsed % 16000;
+      const status: OrderStatus =
+        phase < 4000 ? 'Confirmed' :
+        phase < 8000 ? 'Preparing' :
+        phase < 12000 ? 'Out for Delivery' : 'Delivered';
+      const staticOrder: Order = {
+        id: `order-${orderCode}`,
+        orderCode,
+        userId: 'demo-user',
+        customerName: 'Food Lover',
+        items: [{ menuItemId: 'item-masala-dosa', restaurantId: 'rest-dakshin', restaurantName: 'The Rameshwaram Cafe', name: 'Ghee Roast Masala Dosa', price: 135, quantity: 1, isVeg: true }],
+        address: { fullName: 'Food Lover', phone: '+91 90000 00000', street: '420 Parkview Avenue', apartment: '', city: 'Downtown Central', postalCode: '560001', instructions: 'Please call at the gate' },
+        paymentMethod: 'UPI',
+        paymentDetail: 'Demo UPI payment',
+        promoCode: 'WELCOME10',
+        subtotal: 135,
+        discount: 13.5,
+        deliveryFee: 39,
+        tax: 6.75,
+        total: 167.25,
+        status,
+        etaMinutes: status === 'Delivered' ? 0 : 28,
+        courierName: 'Arjun Kumar',
+        courierPhone: '+91 98765 43210',
+        createdAt: new Date(now - 900000).toISOString(),
+        updatedAt: new Date(now).toISOString(),
+        timeline: [
+          { status: 'Confirmed', timestamp: new Date(now - 900000).toISOString(), note: 'Restaurant confirmed the order' },
+          { status: 'Preparing', timestamp: new Date(now - 600000).toISOString(), note: 'Your meal is being freshly prepared' },
+          { status: 'Out for Delivery', timestamp: new Date(now - 300000).toISOString(), note: 'Arjun is on the delivery route' },
+          { status: 'Delivered', timestamp: new Date(now).toISOString(), note: 'Delivered safely at your address' },
+        ],
+      };
+      return { order: staticOrder };
+    }
+    return request<{ order: Order }>(
       `/api/orders/${encodeURIComponent(orderCode.trim())}`
-    ),
+    );
+  },
 
   adminGetOrders: (token: string) =>
     request<{ orders: Order[] }>('/api/admin/orders', {}, token),
